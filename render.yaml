@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: rememberx
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: APP_NAME
+        value: RememberX
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "43200"
+      - key: BACKEND_CORS_ORIGINS
+        value: "*"   # same-origin in prod; kept permissive for demo
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: OAUTH_REDIRECT_URI
+        value: https://rememberx.onrender.com/auth/google/callback
+      - key: FRONTEND_URL
+        value: https://rememberx.onrender.com
+      - key: DATABASE_URL
+        value: sqlite:///./rememberx.db
